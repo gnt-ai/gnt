@@ -10,10 +10,10 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "mermaid": "^12.3.0",
+    "mermaid": "^12.4.1",
     "react": ">=19.3.1",
     "react-dom": ">=19.3.1",
-    "zudoku": "0.93.2"
+    "zudoku": "0.94.1"
   },
   "devDependencies": {
     "@types/node": "^26",
