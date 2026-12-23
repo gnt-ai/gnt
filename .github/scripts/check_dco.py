@@ -28,6 +28,13 @@ import sys
 # GitHub's default squash-merge commit subject ("<PR title> (#123)").
 SQUASH_MERGE_SUBJECT_RE = re.compile(r"\(#\d+\)$")
 
+# Dependabot signs off as <support@github.com>, not its author email, and the
+# "---" line in its YAML footer ends trailer parsing, so its commits can never
+# pass. The workflow sets DCO_EXEMPT_DEPENDABOT only on pushes to main and on
+# PRs GitHub says Dependabot opened, so a human PR can't skip the check by
+# faking the commit author.
+DEPENDABOT = "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+
 
 def run_git(*args: str) -> str:
     return subprocess.check_output(["git", *args], text=True).rstrip("\n")
@@ -55,8 +62,11 @@ def trailers(sha: str) -> str:
     )
 
 
-def check_commit(sha: str) -> str | None:
-    expected = f"Signed-off-by: {author_identity(sha)}"
+def check_commit(sha: str, exempt_dependabot: bool = False) -> str | None:
+    author = author_identity(sha)
+    if exempt_dependabot and author == DEPENDABOT:
+        return None
+    expected = f"Signed-off-by: {author}"
     parsed = trailers(sha)
     if any(line == expected for line in parsed.splitlines()):
         return None
@@ -102,7 +112,8 @@ def main() -> int:
         print(f"DCO check: OK (no non-merge commits in {base[:7]}..{head[:7]})")
         return 0
 
-    errors = [err for sha in commits if (err := check_commit(sha)) is not None]
+    exempt = os.environ.get("DCO_EXEMPT_DEPENDABOT") == "true"
+    errors = [err for sha in commits if (err := check_commit(sha, exempt)) is not None]
     if errors:
         for err in errors:
             print(f"::error::{err}")
