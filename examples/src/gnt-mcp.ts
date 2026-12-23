@@ -1,7 +1,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-const DEFAULT_GNT_MCP_URL = "https://api.gntai.dev/mcp/";
+const DEFAULT_GNT_MCP_URL = "http://localhost:8787/mcp/";
 const VERDICTS = new Set(["allowed", "blocked", "needs_human"]);
 
 export type CheckActionVerdict = "allowed" | "blocked" | "needs_human";
