@@ -29,17 +29,21 @@ def _verdict(value: Literal["allowed", "blocked", "needs_human"]) -> CheckAction
     )
 
 
-def test_mcp_url_rejects_cleartext_transport():
-    """Reject HTTP before the bearer authorization header can be constructed."""
+def test_mcp_url_rejects_remote_cleartext_transport():
+    """Reject non-loopback HTTP before the bearer authorization header can be constructed."""
     with pytest.raises(ValueError, match="absolute HTTPS URL"):
-        _secure_mcp_url("http://localhost:8000/mcp/")
+        _secure_mcp_url("http://api.gntai.dev/mcp/")
 
 
-def test_mcp_url_accepts_absolute_https_endpoint():
-    """Preserve a valid HTTPS endpoint for the Pydantic AI MCP client."""
-    endpoint = "https://api.gntai.dev/mcp/"
-
-    assert _secure_mcp_url(endpoint) == endpoint
+def test_mcp_url_accepts_loopback_http_and_https_endpoints():
+    """Allow local self-hosted HTTP loopback URLs and any absolute HTTPS endpoint."""
+    for endpoint in (
+        "http://localhost:8000/mcp/",
+        "http://127.0.0.1:8000/mcp/",
+        "http://[::1]:8000/mcp/",
+        "https://api.gntai.dev/mcp/",
+    ):
+        assert _secure_mcp_url(endpoint) == endpoint
 
 
 @dataclass

@@ -21,7 +21,7 @@ of variables if you prefer an env-file loader.
 
 ```bash
 export GNT_MCP_KEY=gnt_live_your_key_here
-export GNT_MCP_URL=https://api.gntai.dev/mcp/
+export GNT_MCP_URL=http://localhost:8000/mcp/
 ```
 
 The OpenAI Agents SDK example also needs an OpenAI API key. `OPENAI_MODEL` is optional; the default

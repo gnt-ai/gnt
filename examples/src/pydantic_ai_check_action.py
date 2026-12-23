@@ -15,7 +15,7 @@ from pydantic_ai import Agent, RunContext
 from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.models import Model
 
-DEFAULT_GNT_MCP_URL = "https://api.gntai.dev/mcp/"
+DEFAULT_GNT_MCP_URL = "http://localhost:8000/mcp/"
 DEFAULT_PYDANTIC_AI_MODEL = "openai:gpt-4.1-mini"
 
 
@@ -195,11 +195,15 @@ def _required_environment(name: str) -> str:
 
 
 def _secure_mcp_url(value: str) -> str:
-    """Require an absolute HTTPS endpoint before a bearer key can be attached."""
+    """Require HTTPS for remote hosts, allowing HTTP only on loopback for local stacks."""
     parsed = urlsplit(value)
-    if parsed.scheme.lower() != "https" or not parsed.hostname:
-        raise ValueError("GNT_MCP_URL must be an absolute HTTPS URL")
-    return value
+    scheme = parsed.scheme.lower()
+    host = (parsed.hostname or "").lower()
+    if not host:
+        raise ValueError("GNT_MCP_URL must be an absolute HTTPS URL (or loopback HTTP)")
+    if scheme == "https" or (scheme == "http" and host in {"localhost", "127.0.0.1", "::1"}):
+        return value
+    raise ValueError("GNT_MCP_URL must be an absolute HTTPS URL (or loopback HTTP)")
 
 
 async def main() -> None:
