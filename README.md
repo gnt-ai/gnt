@@ -219,7 +219,7 @@ gnt completion fish | source
 - Self-hosting walkthrough, including the production-hardening path: [`docs/self-hosting/README.md`](docs/self-hosting/README.md)
 - Security policy: [`SECURITY.md`](SECURITY.md)
 
-gnt is self-hosted only. Apache-2.0, run it on your own infra with your own keys. There's no hosted version and nothing to sign up for.
+gnt is Apache-2.0. Run it locally with your own keys. There's no hosted version and nothing to sign up for.
 
 ## License
 

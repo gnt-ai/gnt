@@ -8,9 +8,7 @@ description: Connect claude.ai, Claude Code, a raw MCP client, an OpenAI agent, 
 
 In claude.ai, go to Settings → Connectors → Add custom connector. Paste your MCP endpoint (from
 `gnt keys create`) as the server URL, then add an `Authorization: Bearer gnt_live_xxxx` header with
-your key. All 5 tools become available in any chat once it's connected. claude.ai calls the endpoint
-from its own servers, so your gnt API has to be reachable over public HTTPS for this one, not just
-on localhost.
+your key. All 5 tools become available in any chat once it's connected.
 
 ## Claude Code
 
@@ -40,7 +38,7 @@ async with streamablehttp_client(
 ## OpenAI-compatible agent
 
 The Responses API supports remote MCP servers as a tool type. Point it at the same endpoint and
-header. OpenAI calls it from its own servers, so like claude.ai it needs a public HTTPS URL.
+header.
 
 ```python
 from openai import OpenAI
@@ -52,7 +50,7 @@ resp = client.responses.create(
     tools=[{
         "type": "mcp",
         "server_label": "gnt-brain",
-        "server_url": "https://gnt.your-company.com/mcp/",
+        "server_url": "http://localhost:8000/mcp/",
         "headers": {"Authorization": "Bearer gnt_live_xxxx"},
     }],
 )
