@@ -179,9 +179,18 @@ without a bearer token) — that's expected, the MCP endpoint is
 
 ## First login
 
-This is the one place self-hosting the compose stack alone doesn't fully
-close the loop, and it's worth knowing before you start rather than
-discovering it mid-setup.
+`./setup.sh` mints a key at the end and prints the `gnt login --key ...`
+line to run. To mint another one later (a second laptop, or you lost the
+first):
+
+```bash
+docker compose exec api uv run python scripts/create_cli_key.py
+gnt login --key <the printed key>
+```
+
+The key is an admin CLI key for the `local` org (`--org` picks another)
+and expires after 90 days, same as a browser-minted one. `gnt login --key`
+checks it against the API before saving it.
 
 The `gnt` CLI's API host is fully overridable — `GNT_API_URL` (default
 `http://localhost:8000`) and `GNT_WEB_URL` (default `http://localhost:3000`) are
@@ -192,23 +201,9 @@ file or flag needed:
 export GNT_API_URL=http://localhost:8000
 ```
 
-But `gnt login`'s browser flow opens `${GNT_WEB_URL}/cli-login`, polls
-`${GNT_API_URL}/v1/settings/cli-key/poll` until that page writes a key, and
-`/cli-login` is an `apps/web` route — the one app this compose stack
-deliberately doesn't run. Pointing `GNT_WEB_URL` at nothing means `gnt
-login`'s browser step has nowhere to land.
-
-One honest way through this today, not polished, but it works:
-
-**Mint a key by hand.** Open the database shell with
-`docker compose exec postgres psql -U gnt -d gnt` (or the equivalent
-`docker-compose` command), then insert an `orgs` row and an `mcp_api_keys` row
-with a `gnt_live_`-prefixed key whose SHA-256 hash you compute locally. Write
-it to `~/.gnt/credentials.json` yourself (`{"api_key": "...", "key_id": "..."}`,
-the same shape `saveApiKey()` in `apps/cli/src/credentials.ts` writes).
-Manual, and it means trusting yourself with a raw key instead of going
-through a real auth flow — acceptable for a local self-host instance you
-already control, not something to script into an untrusted-network setup.
+Plain `gnt login` (no `--key`) opens `${GNT_WEB_URL}/cli-login`, which is an
+`apps/web` route, and that app isn't part of this repo. Use `--key` unless
+you've built your own frontend for that page.
 
 Once a key exists in `~/.gnt/credentials.json` (however it got there),
 every other CLI command — `gnt status`, `gnt pull`, `gnt review`, `gnt

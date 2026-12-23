@@ -32,7 +32,32 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export async function login(): Promise<void> {
+const MINT_HINT = "docker compose exec api uv run python scripts/create_cli_key.py";
+
+// Checks the key against the API before saving it, so a typo or a key from
+// another stack fails here and not on the first real command. /v1/whoami
+// needs an admin key, which is what create_cli_key.py mints.
+export async function loginWithKey(key: string): Promise<void> {
+  if (!key.startsWith("gnt_live_")) {
+    throw new Error(`That doesn't look like a gnt key (they start with gnt_live_). Mint one with: ${MINT_HINT}`);
+  }
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/v1/whoami`, { headers: { Authorization: `Bearer ${key}` } });
+  } catch {
+    throw new Error(`Couldn't reach ${API_URL}. Is the stack running? (docker compose up -d)`);
+  }
+  if (!res.ok) {
+    throw new Error(`${API_URL} rejected that key (HTTP ${res.status}). Mint a fresh one with: ${MINT_HINT}`);
+  }
+  const body = await res.json();
+  saveApiKey(key);
+  console.log(ok(`Logged in to ${API_URL} as org ${body.org_id}. Credentials saved to ~/.gnt/credentials.json`));
+}
+
+export async function login(options: { key?: string } = {}): Promise<void> {
+  if (options.key) return loginWithKey(options.key);
+  console.log(dim(`Self-hosting with no web app? Run ${MINT_HINT}, then gnt login --key <key>.`));
   const wait = spinner("Waiting for you to sign in…");
   try {
     const loginId = randomUUID();

@@ -15,6 +15,10 @@ or `0.5.5` publish.
 
 ### Added
 
+- `gnt login --key <key>` logs in to a self-hosted stack without a browser.
+  `./setup.sh` mints the key and prints the command, and
+  `apps/api/scripts/create_cli_key.py` mints more later.
+
 - `gnt doctor` checks the local Node version, login credentials, API
   reachability, GitHub rules-repo connection, and common self-host `.env`
   mistakes in one pass.

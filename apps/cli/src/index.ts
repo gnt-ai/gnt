@@ -67,7 +67,11 @@ program
   // but anything defined before it wouldn't.
   .configureHelp({ formatHelp });
 
-program.command("login").description("Sign in and store an API key locally").action(login);
+program
+  .command("login")
+  .description("Sign in and store an API key locally")
+  .option("--key <key>", "Use a key minted by apps/api/scripts/create_cli_key.py instead of the browser")
+  .action((options: { key?: string }) => login(options));
 program.command("logout").description("Remove the locally stored API key").action(logout);
 
 program
