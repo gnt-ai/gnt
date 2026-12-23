@@ -18,12 +18,12 @@
     "example:pydantic-ai": "uv run python src/pydantic_ai_check_action.py"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.135.0",
+    "@anthropic-ai/sdk": "^1.24.0",
     "@langchain/core": "^1.5.6",
+    "@llamaindex/core": "^0.6.22",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@openai/agents": "^0.24.0",
     "ai": "^7.1.15",
-    "@llamaindex/core": "^0.6.22",
     "zod": "^4.6.7"
   },
   "devDependencies": {
