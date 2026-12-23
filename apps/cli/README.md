@@ -14,7 +14,8 @@ npm install -g @gnt-ai/cli
 ## Usage
 
 ```
-gnt login              # opens your browser once, stores an API key locally
+gnt login --key <key>  # self-hosted: key from ./setup.sh or scripts/create_cli_key.py
+gnt login              # browser sign-in, for stacks that run their own /cli-login page
 gnt connect slack       # connect a Slack workspace
 gnt connect github      # connect the repo rules PRs open against
 gnt status              # see what your brain knows

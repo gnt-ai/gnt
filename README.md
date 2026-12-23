@@ -17,15 +17,22 @@ Run the setup below once and every agent your team runs has a **git-native ruleb
 - Agents call `check_action` over MCP before anything risky (a refund, a delete, a message to a customer) and get back an allow/block/escalate verdict.
 - Every rule traces back to the git file and the PR that approved it, so "why did the agent do that" always has a paper trail.
 
-## Get started (30 seconds)
+## Get started
+
+gnt runs on your machine. `./setup.sh` boots the stack in Docker and prints the
+`gnt login` command with a fresh key in it:
 
 ```bash
+git clone https://github.com/gnt-ai/gnt && cd gnt
+./setup.sh
 npm install -g @gnt-ai/cli
-gnt login
+gnt login --key gnt_live_...   # the line setup.sh printed
 gnt connect github
 gnt prebrain
 # merge the opened PR on GitHub. that merge is the approval
 ```
+
+Lost the key? `docker compose exec api uv run python scripts/create_cli_key.py` mints another.
 
 ### Try it with Docker first
 
@@ -167,7 +174,7 @@ gnt gaps                 # list uncovered queries with no approved rule
 
 ## Troubleshooting
 
-> **Self-hosting: `gnt login`'s browser step has nowhere to land.** `gnt login` opens a browser to a `/cli-login` page and polls the API for the resulting key — that page is served by the hosted product's web app, which isn't part of this repo. There's no CLI-only login flow (device code or otherwise) today, and no `gnt` command to set a key manually. Self-hosting this stack currently means building your own thin frontend for that one route (it just needs to complete the sign-in flow and hand the CLI a key). This is a real, open gap in the self-host path, not a config issue — closing it properly means adding a CLI-only login flow.
+> **`gnt login` opens a browser and then times out.** Plain `gnt login` waits on a `/cli-login` page from a web app that isn't part of this repo. Use `gnt login --key` with a key from `docker compose exec api uv run python scripts/create_cli_key.py` instead.
 
 > **`ValueError: refusing to start: these settings still have their .env.example placeholder value...`** A `change-me-...` string is still sitting in `apps/api/.env`. The error names every offending field; generate a real value for each and retry.
 

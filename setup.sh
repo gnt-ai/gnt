@@ -203,8 +203,13 @@ if [ ${#missing[@]} -gt 0 ]; then
 fi
 
 echo
-echo "Next: docs/self-hosting/README.md covers connecting a GitHub repo for rules."
-echo "gnt login's browser step has nowhere to land in this repo (see README.md's"
-echo "troubleshooting section) until you build a frontend for /cli-login or the CLI"
-echo "gets a login flow that doesn't need one. docs/self-hosting/README.md covers"
-echo "the production-hardening step before this goes anywhere near real data."
+echo "Minting your CLI key ..."
+cli_key=$($DC exec -T api uv run python scripts/create_cli_key.py)
+
+echo
+echo "Log the CLI in with it (npm install -g @gnt-ai/cli first if you haven't):"
+echo
+echo "  gnt login --key $cli_key"
+echo
+echo "Next: docs/self-hosting/README.md covers connecting a GitHub repo for rules,"
+echo "and the production-hardening step before this goes anywhere near real data."
