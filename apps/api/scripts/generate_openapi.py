@@ -55,7 +55,7 @@ schema = app.openapi()
 # with one (main.py deliberately isn't -- it's not needed for the app to
 # serve requests, only for a docs site's "try it" panel to know which host
 # to call). Added here, in the docs-facing dump, not upstream.
-schema["servers"] = [{"url": "https://api.gntai.dev", "description": "Production"}]
+schema["servers"] = [{"url": "http://localhost:8000", "description": "Local docker compose stack"}]
 
 OUT_PATH.write_text(yaml.dump(schema, sort_keys=False, allow_unicode=True))
 print(f"wrote {len(schema.get('paths', {}))} paths to {OUT_PATH}")

@@ -21,7 +21,7 @@ Add `gnt-brain` to the existing top-level `mcpServers` object:
 {
   "mcpServers": {
     "gnt-brain": {
-      "httpUrl": "https://api.gntai.dev/mcp/",
+      "httpUrl": "http://localhost:8000/mcp/",
       "headers": {
         "Authorization": "Bearer ${GNT_MCP_KEY}"
       },

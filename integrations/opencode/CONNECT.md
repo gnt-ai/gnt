@@ -21,7 +21,7 @@ Add this entry to the existing top-level `mcp` object:
   "mcp": {
     "gnt-brain": {
       "type": "remote",
-      "url": "https://api.gntai.dev/mcp/",
+      "url": "http://localhost:8000/mcp/",
       "enabled": true,
       "oauth": false,
       "headers": {

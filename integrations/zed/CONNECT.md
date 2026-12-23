@@ -20,7 +20,7 @@ top-level settings object:
 {
   "context_servers": {
     "gnt-brain": {
-      "url": "https://api.gntai.dev/mcp/",
+      "url": "http://localhost:8000/mcp/",
       "headers": {
         "Authorization": "Bearer <paste your gnt MCP key here>"
       }

@@ -2400,5 +2400,5 @@ components:
       type: http
       scheme: bearer
 servers:
-- url: https://api.gntai.dev
-  description: Production
+- url: http://localhost:8000
+  description: Local docker compose stack

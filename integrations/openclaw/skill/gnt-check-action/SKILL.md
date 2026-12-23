@@ -1,7 +1,7 @@
 ---
 name: gnt-check-action
 description: Check a side-effectful action against this org's approved gnt rules before taking it, and stop on a blocked or needs_human verdict.
-homepage: https://gntai.dev/docs
+homepage: https://github.com/gnt-ai/gnt
 ---
 
 # gnt check_action

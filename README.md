@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://gntai.dev">
+<a href="https://github.com/gnt-ai/gnt">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/brand/wordmark-dark-bg.svg">
   <img src=".github/brand/wordmark.svg" alt="gnt" width="220">
@@ -16,8 +16,6 @@ Run the setup below once and every agent your team runs has a **git-native ruleb
 - Rules live in your repo as files and ship through normal PRs, not a dashboard click.
 - Agents call `check_action` over MCP before anything risky (a refund, a delete, a message to a customer) and get back an allow/block/escalate verdict.
 - Every rule traces back to the git file and the PR that approved it, so "why did the agent do that" always has a paper trail.
-
-> Prefer not to run any of this yourself? The hosted version at [gntai.dev](https://gntai.dev) does the same thing without you standing up a Postgres instance.
 
 ## Get started (30 seconds)
 
@@ -127,7 +125,6 @@ One MCP endpoint, five tools:
 
 | Method | Command |
 | --- | --- |
-| curl | `curl -fsSL gntai.dev/install.sh \| sh` |
 | npm | `npm install -g @gnt-ai/cli` |
 
 > gnt needs Node >=22.13. If the CLI fails to start with a version error, update Node first and confirm with `node --version`.
@@ -149,8 +146,8 @@ gnt gaps                 # list uncovered queries with no approved rule
 
 | Variable | Default | What it controls |
 | --- | --- | --- |
-| `GNT_API_URL` | `https://api.gntai.dev` | API endpoint the CLI and MCP calls hit |
-| `GNT_WEB_URL` | `https://gntai.dev` | Web app used for `gnt login`'s browser step |
+| `GNT_API_URL` | `http://localhost:8000` | API endpoint the CLI and MCP calls hit |
+| `GNT_WEB_URL` | `http://localhost:3000` | Web app used for `gnt login`'s browser step |
 | `GNT_CONFIG_DIR` | `~/.gnt` | Where `credentials.json` and local config live |
 
 ## Privacy
@@ -222,7 +219,7 @@ gnt completion fish | source
 - Self-hosting walkthrough, including the production-hardening path: [`docs/self-hosting/README.md`](docs/self-hosting/README.md)
 - Security policy: [`SECURITY.md`](SECURITY.md)
 
-Self-hosting is a first-class, fully supported path — Apache-2.0 from day one, run it on your own infra with your own keys, or use the hosted version at [gntai.dev](https://gntai.dev). The homepage FAQ and the self-hosting docs both describe this same path; there is no "not today" caveat.
+gnt is self-hosted only. Apache-2.0, run it on your own infra with your own keys. There's no hosted version and nothing to sign up for.
 
 ## License
 
@@ -230,7 +227,7 @@ Copyright © 2026 gnt.ai. Licensed under Apache-2.0 — see [`LICENSE`](LICENSE)
 
 ### Why is this free?
 
-Self-hosting gnt costs you nothing, forever — clone it, run `docker compose up`, bring your own keys. What we sell is the part self-hosting doesn't give you: hosting at [gntai.dev](https://gntai.dev), managed OAuth connectors (GitHub, Slack, Linear, Notion, Zendesk — no app-approval process on your end), and usage-based AI features. If you'd rather run it yourself, that's a fully supported, fully free path, not a crippled trial of the real thing.
+Because it's just the code. Clone it, run `docker compose up`, bring your own keys. There's no paid tier behind it and no hosted service to upsell you to.
 
 ## Contributing
 

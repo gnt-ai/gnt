@@ -14,7 +14,7 @@ skill pack. Nothing an agent sees hasn't already been merged as a pull request b
 
 ```bash
 $ claude mcp add gnt-brain \
-    https://api.gntai.dev/mcp/ \
+    http://localhost:8000/mcp/ \
     --header "Authorization: Bearer gnt_live_xxxx"
 
 ✓ gnt-brain connected · 5 tools ready
@@ -44,7 +44,8 @@ is managed by the App itself, not something you register by hand. `gnt connect g
 works if you'd rather paste a fine-grained token instead; an org already on that flow runs
 `gnt connect github --upgrade` to move over.
 
-gnt is open source under Apache-2.0. Everything above also runs as a self-hosted
-`docker compose up` on your own infrastructure, with your own keys, instead of the hosted service. See
+gnt is open source under Apache-2.0 and runs as a self-hosted `docker compose up` on your own
+infrastructure, with your own keys. The `localhost:8000` URLs on these pages are that stack's
+defaults; swap in wherever you deploy it. See
 [docs/self-hosting/README.md](https://github.com/gnt-ai/gnt/blob/main/docs/self-hosting/README.md)
 in the repo for the full walkthrough.

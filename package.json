@@ -1,7 +1,7 @@
 {
   "name": "gnt-ai",
   "description": "Checks every AI agent action against your company's real rules before it runs. Git-native, PR-reviewed.",
-  "homepage": "https://docs.gntai.dev",
+  "homepage": "https://github.com/gnt-ai/gnt",
   "repository": {
     "type": "git",
     "url": "https://github.com/gnt-ai/gnt.git"

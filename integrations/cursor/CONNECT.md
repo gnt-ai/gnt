@@ -18,7 +18,7 @@ Add this entry to the `mcpServers` object in the appropriate `mcp.json`:
 {
   "mcpServers": {
     "gnt-brain": {
-      "url": "https://api.gntai.dev/mcp/",
+      "url": "http://localhost:8000/mcp/",
       "headers": {
         "Authorization": "Bearer ${env:GNT_MCP_KEY}"
       }
