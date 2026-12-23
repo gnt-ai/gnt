@@ -15,7 +15,7 @@ from pydantic_ai import Agent, RunContext
 from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.models import Model
 
-DEFAULT_GNT_MCP_URL = "https://api.gntai.dev/mcp/"
+DEFAULT_GNT_MCP_URL = "http://localhost:8787/mcp/"
 DEFAULT_PYDANTIC_AI_MODEL = "openai:gpt-4.1-mini"
 
 
