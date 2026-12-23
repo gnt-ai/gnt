@@ -76,7 +76,7 @@ overrides:
   # Pulled in transitively via @modelcontextprotocol/sdk (apps/cli's MCP
   # tooling) -- this is plain "hono", not the already-overridden
   # "@hono/node-server".
-  hono@<4.13.16: ^4.13.16
+  hono@<4.13.26: ^4.13.26
   # GHSA-5p4m-2wfm-xmqj (js-yaml, high): quadratic CPU consumption on
   # !!omap resolution. This was previously dependabot-ignored as
   # unfixable -- a fix has since shipped for both major lines js-yaml
@@ -110,10 +110,13 @@ overrides:
   postcss-selector-parser@<7.1.6: ^7.1.6
   katex@<0.18.2: ^0.18.2
   '@graphql-tools/utils@<12.0.2': ^12.0.2
-  # zudoku 0.93.2 still pins these exactly; 0.94 fixes them but is too
-  # fresh for minimumReleaseAge. Drop once zudoku is bumped past 0.94.
-  '@hono/node-server@>=2.0.0 <2.1.6': ^2.1.6
-  glob@>=9.0.0 <14.0.2: ^14.0.2
+  # zudoku 0.95.1 pins beasties 0.4.3 (whose css-select 6 chain carries
+  # the css-what/domutils advisories) and semver 7.8.5 exactly. beasties
+  # only runs at docs build time. Verified against a full apps/docs build.
+  beasties@<0.5.7: ^0.5.7
+  semver@>=7.0.0 <7.8.6: ^7.8.6
+  # In range for mermaid, forced so the lockfile can't hold it back.
+  dompurify@<3.5.0: ^3.5.0
 auditConfig:
   ignoreGhsas:
     # sprintf-js DoS via unbounded precision specifiers. The advisory says
