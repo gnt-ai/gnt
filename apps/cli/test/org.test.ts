@@ -14,13 +14,13 @@ process.env.GNT_CONFIG_DIR = testConfigDir;
 // cached WEB_URL stays whatever that import saw). mock.module overrides
 // the export directly, so this is correct regardless of import order --
 // but the override applies to every test file sharing this process, not
-// just this one, so it has to carry every real export (API_URL/MCP_URL
-// too), not just the one this file cares about, or any other file that
-// imports config.js after this one loses those.
+// just this one, so it spreads the real module and overrides only WEB_URL.
+// Hard-coded copies of the other exports go stale when their defaults
+// change, and any file that imports config.js after this one sees them.
+const realConfig = await import("../src/config.js");
 mock.module("../src/config.js", () => ({
-  API_URL: "https://api.gntai.dev",
+  ...realConfig,
   WEB_URL: "https://gntai.test",
-  MCP_URL: "https://api.gntai.dev/mcp/",
 }));
 
 const { saveApiKey } = await import("../src/credentials.js");
