@@ -126,7 +126,8 @@ test("calls Anthropic's Messages API directly -- no gnt-owned host anywhere in t
   expect(String(url)).toBe("https://api.anthropic.com/v1/messages");
 });
 
-test("sends the BYO key as the x-api-key header, not embedded in the URL or body", async () => {
+// SDK 1.x sends API keys as a bearer token (API version 2026-10-21), not x-api-key.
+test("sends the BYO key as a bearer Authorization header, not embedded in the URL or body", async () => {
   const fetchMock = mock(() => Promise.resolve(textResponse({ rules: [] })));
   globalThis.fetch = fetchMock as unknown as typeof fetch;
 
@@ -134,7 +135,7 @@ test("sends the BYO key as the x-api-key header, not embedded in the URL or body
 
   const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
   const headers = new Headers(init.headers);
-  expect(headers.get("x-api-key")).toBe("sk-ant-test-key-xyz"); // gitleaks:allow
+  expect(headers.get("authorization")).toBe("Bearer sk-ant-test-key-xyz"); // gitleaks:allow
 });
 
 test("uses the default cost-conscious model when none is overridden", async () => {
