@@ -115,6 +115,8 @@ CI enforces this on every PR (and on pushes to `main`): the `dco` job in
 `.github/workflows/security.yml` runs `.github/scripts/check_dco.py`, which fails the check if
 any non-merge commit in the range is missing an author-matching `Signed-off-by` trailer. Fix a
 tip commit with `git commit --amend -s`, or older commits with `git rebase --signoff <base>`.
+Dependabot's own commits are the one exception: they're skipped on PRs Dependabot opens and on
+pushes to `main`.
 
 ## Run local checks before committing
 

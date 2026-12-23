@@ -195,6 +195,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.after }}
+          DCO_EXEMPT_DEPENDABOT: ${{ github.event_name == 'push' || github.event.pull_request.user.login == 'dependabot[bot]' }}
         run: |
           # Run the checker from the trusted base revision, not the PR head.
           # A PR must not be able to weaken enforcement by editing check_dco.py.
