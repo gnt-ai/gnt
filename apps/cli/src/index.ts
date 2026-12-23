@@ -44,7 +44,7 @@ import { review } from "./commands/review.js";
 import { rulesLint } from "./commands/rules-lint.js";
 import { stale } from "./commands/stale.js";
 import { status } from "./commands/status.js";
-import { createWebhookToken, listWebhookTokens, revokeWebhookToken } from "./commands/webhook.js";
+import { createWebhookToken, listWebhookTokens, revokeWebhookToken, rotateWebhookToken } from "./commands/webhook.js";
 import { formatHelp } from "./help.js";
 import { listStarterPackIds } from "./prebrain/starter-packs/index.js";
 import { fail } from "./theme.js";
@@ -426,8 +426,6 @@ keys
   .command("rotate <id>")
   .description("Replace an MCP key with a new one and revoke the old one")
   .action(rotateKey);
-
-import { rotateWebhookToken } from "./commands/webhook.js";
 
 const webhook = program
   .command("webhook")

@@ -197,7 +197,7 @@ gnt prebrain              scan local sources, extract candidate rules, open batc
                            `gnt prebrain --help`; --mode cloud|local, cloud is the default)
 gnt stale
 gnt keys list|create|revoke|rotate
-gnt webhook list|create|revoke
+gnt webhook list|create|revoke|rotate
 gnt org show|rename|invite|remove
 ```
 

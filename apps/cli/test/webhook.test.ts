@@ -14,6 +14,7 @@ const {
   createWebhookToken,
   listWebhookTokens,
   revokeWebhookToken,
+  rotateWebhookToken,
 } = await import("../src/commands/webhook.js");
 
 // Bun loads all test files into one process. Restore the prior value after
@@ -196,8 +197,6 @@ test("prints an error and exits when the API response is not ok", async () => {
   expect(errorOutput()).toContain("Failed to create webhook token (500).");
   expect(exitCalls).toEqual([1]);
 });
-
-const { rotateWebhookToken } = await import("../src/commands/webhook.js");
 
 test("rotates the requested webhook token and prints the new ingest URL", async () => {
   const ingestUrl = "https://api.gntai.dev/v1/ingest/rotated-token";
