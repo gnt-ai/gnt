@@ -11,7 +11,7 @@ Verified live against docs.openclaw.ai on 2026-07-18 (`docs.openclaw.ai/gateway/
   "mcp": {
     "servers": {
       "gnt-brain": {
-        "url": "https://api.gntai.dev/mcp/",
+        "url": "http://localhost:8000/mcp/",
         "transport": "streamable-http",
         "headers": { "Authorization": "Bearer ${GNT_MCP_KEY}" }
       }

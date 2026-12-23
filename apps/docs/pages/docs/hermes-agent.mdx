@@ -32,7 +32,7 @@ running session.
 ```yaml
 mcp_servers:
   gnt:
-    url: "https://api.gntai.dev/mcp/"
+    url: "http://localhost:8000/mcp/"
     headers:
       Authorization: "Bearer ${GNT_MCP_KEY}"
     tools:
@@ -49,7 +49,7 @@ to call `check_action`, in Hermes's own SKILL.md format, installable straight fr
 clone required.
 
 ```text
-$ hermes skills install https://gntai.dev/skills/hermes/SKILL.md
+$ hermes skills install https://raw.githubusercontent.com/gnt-ai/gnt/main/integrations/hermes/skill/SKILL.md
 ```
 
 Same instruction as the [Enforce](/docs/enforce) page's system prompt block, every surface teaches it
@@ -69,7 +69,7 @@ Never treat a missing or unclear verdict as permission to act.
 
 For a standing instruction Hermes reads on every session in a given project rather than one it has to
 decide to load, drop the same instruction in that project's own `HERMES.md` (or `AGENTS.md`, which
-Hermes also reads) instead. See [/skills/hermes/HERMES.md](https://gntai.dev/skills/hermes/HERMES.md)
+Hermes also reads) instead. See [integrations/hermes/skill/HERMES.md](https://github.com/gnt-ai/gnt/blob/main/integrations/hermes/skill/HERMES.md)
 for a ready-made one.
 
 ## What Hermes calls these tools

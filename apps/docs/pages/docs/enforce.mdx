@@ -75,7 +75,7 @@ import asyncio, json, sys
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
-URL = "https://api.gntai.dev/mcp/"
+URL = "http://localhost:8000/mcp/"
 TOKEN = "gnt_live_xxxx"
 # Only gate tools that actually change the world; let reads through.
 GUARDED = {"Bash", "Write", "Edit", "WebFetch"}

@@ -24,7 +24,7 @@ Add this entry to the existing `mcpServers` object:
   "mcpServers": {
     "gnt-brain": {
       "type": "streamableHttp",
-      "url": "https://api.gntai.dev/mcp/",
+      "url": "http://localhost:8000/mcp/",
       "headers": {
         "Authorization": "Bearer ${env:GNT_MCP_KEY}"
       },

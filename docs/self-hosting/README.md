@@ -184,7 +184,7 @@ close the loop, and it's worth knowing before you start rather than
 discovering it mid-setup.
 
 The `gnt` CLI's API host is fully overridable — `GNT_API_URL` (default
-`https://api.gntai.dev`) and `GNT_WEB_URL` (default `https://gntai.dev`) are
+`http://localhost:8000`) and `GNT_WEB_URL` (default `http://localhost:3000`) are
 read straight from the environment (`apps/cli/src/config.ts`), no config
 file or flag needed:
 

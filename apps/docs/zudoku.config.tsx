@@ -21,13 +21,10 @@ const config: ZudokuConfig = {
       src: { light: "/logo-light.svg", dark: "/logo-dark.svg" },
       alt: "gnt.ai",
       width: "110px",
-      // Was left at the default "/" (docs home) on purpose; changed back
-      // to the marketing site on request -- a reader clicking the gnt.ai
-      // mark expects the main site, not another docs page. reloadDocument
-      // defaults to true already (Zudoku's own site.logo docs), which is
-      // what a cross-origin jump needs anyway -- client-side routing
-      // can't carry across docs.gntai.dev -> gntai.dev regardless.
-      href: "https://gntai.dev",
+      // The project lives on GitHub now, so the mark goes to the repo.
+      // reloadDocument defaults to true (Zudoku's own site.logo docs),
+      // which a cross-origin jump needs anyway.
+      href: "https://github.com/gnt-ai/gnt",
     },
   },
   theme: {
@@ -148,16 +145,12 @@ const config: ZudokuConfig = {
         />
       ),
     },
-    // First tab, not tucked away -- the logo already links back to the
-    // marketing site (see site.logo's own href/comment above), but a
-    // reader deep in a doc page won't necessarily think to click the
-    // mark. An explicit top-nav tab is the straightforward way back,
-    // same reasoning reloadDocument gets on the logo: this is a real
-    // cross-origin jump, not client-side routing.
+    // First tab, not tucked away: a reader deep in a doc page won't
+    // necessarily think to click the logo to get back to the repo.
     {
       type: "link",
-      to: "https://gntai.dev",
-      label: "gnt.ai site",
+      to: "https://github.com/gnt-ai/gnt",
+      label: "GitHub",
       icon: "external-link",
     },
     {

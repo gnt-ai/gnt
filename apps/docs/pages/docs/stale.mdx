@@ -35,7 +35,7 @@ Every number below is a decay estimate, not a verified fact.
 1. Enterprise refund window
    ~90 days old · freshness 41% (estimate)
    Confirm it's still true, or refresh/deprecate it:
-   curl -X POST "https://api.gntai.dev/v1/rules/refund-window/deprecate" -H "Authorization: Bearer $API_KEY"   # if it's no longer accurate
+   curl -X POST "http://localhost:8000/v1/rules/refund-window/deprecate" -H "Authorization: Bearer $API_KEY"   # if it's no longer accurate
    Otherwise: POST /v1/rules/refund-window/edit with the refreshed content, then `gnt review` to re-propose it.
 ```
 

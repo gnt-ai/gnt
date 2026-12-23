@@ -18,7 +18,7 @@ extensions:
     type: streamable_http
     name: gnt-brain
     enabled: true
-    uri: "https://api.gntai.dev/mcp/"
+    uri: "http://localhost:8000/mcp/"
     headers:
       Authorization: "Bearer ${GNT_MCP_KEY}"
     env_keys:
