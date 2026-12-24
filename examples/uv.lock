@@ -870,6 +870,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "google-adk", extra = ["mcp"] },
+    { name = "httpx" },
     { name = "pydantic-ai-slim", extra = ["mcp", "openai"] },
 ]
 
@@ -882,6 +883,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "google-adk", extras = ["mcp"], specifier = ">=2.16,<3" },
+    { name = "httpx", specifier = ">=0.28,<1" },
     { name = "pydantic-ai-slim", extras = ["mcp", "openai"], specifier = ">=2.36.0,<3" },
 ]
 

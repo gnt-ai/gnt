@@ -15,6 +15,7 @@ from src.pydantic_ai_check_action import (
     GuardedActionResult,
     RefundDependencies,
     _secure_mcp_url,
+    build_gnt_toolset,
     build_refund_agent,
     execute_refund_order,
 )
@@ -58,6 +59,27 @@ def test_mcp_url_rejects_unsafe_endpoints(endpoint):
 def test_mcp_url_accepts_local_http_and_any_https(endpoint):
     """Accept the local stack over HTTP and any absolute HTTPS endpoint."""
     assert _secure_mcp_url(endpoint) == endpoint
+
+
+def test_mcp_url_normalizes_the_scheme():
+    """Lowercase the scheme, which MCPToolset matches case-sensitively."""
+    assert _secure_mcp_url("HTTP://localhost:8000/mcp/") == DEFAULT_GNT_MCP_URL
+
+
+def test_local_key_skips_the_environment_proxy(proxied_stack):
+    """Send the key straight to the local stack even when HTTP_PROXY is set."""
+    url, stack_seen, proxy_seen = proxied_stack
+
+    async def connect() -> None:
+        async with build_gnt_toolset(url, "test-key"):
+            pass
+
+    # The fake stack answers 502, so connecting fails after the key is sent.
+    with pytest.raises(Exception, match="502"):
+        asyncio.run(connect())
+
+    assert proxy_seen == []
+    assert stack_seen[0] == "Bearer test-key"
 
 
 @dataclass

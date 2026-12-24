@@ -7,7 +7,7 @@
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src test",
-    "lint:pydantic-ai": "uv run ruff check src/pydantic_ai_check_action.py test/test_pydantic_ai_check_action.py",
+    "lint:pydantic-ai": "uv run ruff check src/pydantic_ai_check_action.py test/test_pydantic_ai_check_action.py test/conftest.py",
     "lint:google-adk": "uv run ruff check src/google_adk_check_action.py test/test_google_adk_check_action.py",
     "test": "tsx --test test/**/*.test.ts",
     "test:pydantic-ai": "uv run pytest -q",
