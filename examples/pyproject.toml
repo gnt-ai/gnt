@@ -1,9 +1,10 @@
 [project]
-name = "gnt-pydantic-ai-example"
+name = "gnt-python-examples"
 version = "0.1.0"
-description = "Pydantic AI example for guarded gnt actions"
+description = "Python agent-framework examples for guarded gnt actions"
 requires-python = ">=3.11"
 dependencies = [
+  "google-adk[mcp]>=2.16,<3",
   "pydantic-ai-slim[mcp,openai]>=2.36.0,<3",
 ]
 
