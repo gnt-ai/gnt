@@ -8,6 +8,7 @@ import pytest
 from pydantic_ai.models.test import TestModel
 
 from src.pydantic_ai_check_action import (
+    DEFAULT_GNT_MCP_URL,
     CheckActionResult,
     CitedRule,
     GntMcpChecker,
@@ -29,16 +30,33 @@ def _verdict(value: Literal["allowed", "blocked", "needs_human"]) -> CheckAction
     )
 
 
-def test_mcp_url_rejects_cleartext_transport():
-    """Reject HTTP before the bearer authorization header can be constructed."""
+@pytest.mark.parametrize(
+    "endpoint",
+    [
+        "http://example.com/mcp/",
+        "http://localhost.example.com/mcp/",
+        "http://localhost@example.com/mcp/",
+        "https:///mcp/",
+        "localhost:8000/mcp/",
+    ],
+)
+def test_mcp_url_rejects_unsafe_endpoints(endpoint):
+    """Reject remote HTTP and malformed URLs before the bearer key is attached."""
     with pytest.raises(ValueError, match="absolute HTTPS URL"):
-        _secure_mcp_url("http://localhost:8000/mcp/")
+        _secure_mcp_url(endpoint)
 
 
-def test_mcp_url_accepts_absolute_https_endpoint():
-    """Preserve a valid HTTPS endpoint for the Pydantic AI MCP client."""
-    endpoint = "https://api.gntai.dev/mcp/"
-
+@pytest.mark.parametrize(
+    "endpoint",
+    [
+        DEFAULT_GNT_MCP_URL,
+        "http://127.0.0.1:8000/mcp/",
+        "http://[::1]:8000/mcp/",
+        "https://gnt.example.com/mcp/",
+    ],
+)
+def test_mcp_url_accepts_local_http_and_any_https(endpoint):
+    """Accept the local stack over HTTP and any absolute HTTPS endpoint."""
     assert _secure_mcp_url(endpoint) == endpoint
 
 

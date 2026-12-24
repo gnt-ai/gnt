@@ -21,8 +21,12 @@ of variables if you prefer an env-file loader.
 
 ```bash
 export GNT_MCP_KEY=gnt_live_your_key_here
-export GNT_MCP_URL=https://api.gntai.dev/mcp/
+export GNT_MCP_URL=http://localhost:8000/mcp/
 ```
+
+`GNT_MCP_URL` defaults to a local gnt stack, so you only need to set it when yours runs somewhere
+else. Use HTTPS for a remote stack, so the key never travels unencrypted. The Python examples refuse
+plain HTTP to anything but localhost.
 
 The OpenAI Agents SDK example also needs an OpenAI API key. `OPENAI_MODEL` is optional; the default
 in the example is `gpt-4.1-mini`.
@@ -41,9 +45,7 @@ export PYDANTIC_AI_MODEL=openai:gpt-4.1-mini
 ```
 
 The Google ADK example shares that `uv` project and needs a Google API key for Gemini.
-`GOOGLE_ADK_MODEL` can select another ADK model identifier. It defaults `GNT_MCP_URL` to a
-local gnt stack (`http://localhost:8000/mcp/`). Cleartext HTTP is accepted only on a loopback
-host, so the bearer key never travels unencrypted to a remote server.
+`GOOGLE_ADK_MODEL` can select another ADK model identifier.
 
 ```bash
 export GOOGLE_API_KEY=your_key_here
