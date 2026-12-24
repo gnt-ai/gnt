@@ -43,35 +43,16 @@ minimumReleaseAgeExclude:
   - '@openai/agents@0.17.0'
 overrides:
   '@hono/node-server@<2.0.5': ^2.0.5
-  # 5.0.8 (the prior pin here) turned out to only fix CVE-2026-14257's
-  # first reported shape -- a follow-up advisory found the same DoS
-  # reachable through 5.0.8's own unbounded intermediate arrays, patched
-  # in 5.0.9. Bumping the floor, not adding a second override line.
-  brace-expansion@<5.0.9: ^5.0.9
-  # @eslint/config-array pins minimatch@^3.1.5, whose own brace-expansion
-  # usage (`require("brace-expansion")` expecting a callable default
-  # export) breaks against brace-expansion@5.x's new export shape -- the
-  # override above alone turns eslint into a hard crash. minimatch@10.2.5
-  # is already elsewhere in this tree (typescript-eslint's chain) and
-  # confirmed compatible with brace-expansion@5.x, so force the old 3.x
-  # line onto that same known-good version instead of a fresh one.
-  # Floor is now 11.0.1: everything below it has a ReDoS advisory, and
-  # eslint/typescript-eslint already moved to 11.x upstream.
+  # Everything below 11.0.1 has a ReDoS advisory. glob-parent still pins
+  # 10.2.6; the rest of the tree already asks for 11.x.
   minimatch@<11.0.1: ^11.0.1
-  drizzle-orm@<0.45.2: ^0.45.2
-  lodash@<=4.17.23: ^4.17.24
-  lodash@>=4.0.0 <=4.17.22: ^4.17.23
-  lodash@>=4.0.0 <=4.17.23: ^4.17.24
   # 8.5.18 (the prior pin here) only carried GHSA-6g55-p6wh-862q's first
   # fix -- an incomplete-fix follow-up (attacker-controlled
   # sourceMappingURL still reading arbitrary .map files when `from` is
-  # unset) needed 8.5.23. Same bump-the-floor reasoning as brace-expansion
-  # above.
+  # unset) needed 8.5.23. Bumping the floor, not adding a second override
+  # line.
   postcss@<8.5.23: ^8.5.23
-  sharp@<0.35.0: ^0.35.3
   fast-uri@<3.1.6: ^3.1.6
-  qs@<6.16.0: ^6.16.0
-  valibot@<=1.4.1: ^1.4.2
   # ReDoS in Hono's CORS middleware via Access-Control-Request-Headers.
   # Pulled in transitively via @modelcontextprotocol/sdk (apps/cli's MCP
   # tooling) -- this is plain "hono", not the already-overridden
@@ -88,28 +69,13 @@ overrides:
   'js-yaml@^3.13.1': '>=3.15.1 <4'
   'js-yaml@^4.1.0': '>=4.3.1 <5'
   'js-yaml@^4.2.0': '>=4.3.1 <5'
-  # GHSA-2v37-7h3g-55p8 (nanoid, high): custom generators can loop
-  # indefinitely when size is zero, DoS. Pulled in transitively via
-  # apps/docs' zudoku>vite>postcss chain, not a direct dependency.
-  nanoid@<3.3.17: ^3.3.17
-  # GHSA-qwww-vcr4-c8h2 (react-router, high): CSRF bypass in unstable RSC
-  # code paths lets an action run before the expected 400 response. This
-  # was previously dependabot-ignored as unfixable (zudoku's own release
-  # still pins 7.18.1) -- forcing the override works even though zudoku
-  # itself hasn't bumped its declared range yet.
-  react-router@<7.18.2: ^7.18.2
   # All of these come in through apps/docs' zudoku dependency (zudoku
   # pins most of them exactly, so a plain update can't move them).
-  # piscina is the critical one: a prototype-pollution gadget in
-  # ThreadPool.options reachable as RCE. The rest are DoS/prototype
-  # pollution fixes. Verified against a full apps/docs build.
+  # These are DoS/prototype pollution fixes. Verified against a full
+  # apps/docs build.
   # sprintf-js is the one left out: see auditConfig below.
-  piscina@<5.3.2: ^5.3.2
-  vite@>=8.0.0 <8.1.6: ~8.1.6
-  toml@<5.0.1: ^5.0.1
   postcss-selector-parser@<7.1.6: ^7.1.6
   katex@<0.18.2: ^0.18.2
-  '@graphql-tools/utils@<12.0.2': ^12.0.2
   # zudoku 0.95.1 pins beasties 0.4.3 (whose css-select 6 chain carries
   # the css-what/domutils advisories) and semver 7.8.5 exactly. beasties
   # only runs at docs build time. Verified against a full apps/docs build.
