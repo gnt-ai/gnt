@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Annotated, Any, Literal, Protocol
 from urllib.parse import urlsplit
 
+import httpx
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, RunContext
 from pydantic_ai.mcp import MCPToolset
@@ -199,25 +200,33 @@ def _secure_mcp_url(value: str) -> str:
     """Allow HTTPS anywhere, but cleartext HTTP only for a local gnt stack."""
     parsed = urlsplit(value)
     scheme = parsed.scheme.lower()
-    if scheme == "https" and parsed.hostname:
-        return value
-    if scheme == "http" and parsed.hostname in _LOOPBACK_HOSTS:
-        return value
+    if (scheme == "https" and parsed.hostname) or (
+        scheme == "http" and parsed.hostname in _LOOPBACK_HOSTS
+    ):
+        return parsed.geturl()  # lowercases the scheme, which the MCP clients expect
     raise ValueError(
         "GNT_MCP_URL must be an absolute HTTPS URL, or HTTP on a loopback host "
         "for a local gnt stack"
     )
 
 
+def build_gnt_toolset(gnt_url: str, gnt_key: str) -> MCPToolset:
+    """Connect to gnt's MCP server without exposing the key to a cleartext proxy."""
+    # Plain HTTP is only allowed to localhost. Ignore proxy settings there, or an
+    # HTTP_PROXY without a matching NO_PROXY would be sent the key in cleartext.
+    http_client = httpx.AsyncClient(
+        headers={"Authorization": f"Bearer {gnt_key}"},
+        timeout=30,
+        trust_env=gnt_url.startswith("https://"),
+    )
+    return MCPToolset(gnt_url, http_client=http_client, tool_error_behavior="error")
+
+
 async def main() -> None:
     """Run the guarded refund example against the configured gnt MCP server."""
     gnt_key = _required_environment("GNT_MCP_KEY")
     gnt_url = _secure_mcp_url(os.getenv("GNT_MCP_URL", DEFAULT_GNT_MCP_URL))
-    toolset = MCPToolset(
-        gnt_url,
-        headers={"Authorization": f"Bearer {gnt_key}"},
-        tool_error_behavior="error",
-    )
+    toolset = build_gnt_toolset(gnt_url, gnt_key)
     dependencies = RefundDependencies(checker=GntMcpChecker(toolset))
     agent = build_refund_agent()
 

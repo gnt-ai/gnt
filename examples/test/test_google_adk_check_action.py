@@ -13,6 +13,7 @@ from src.google_adk_check_action import (
     GntMcpChecker,
     GuardedActionResult,
     _validated_mcp_url,
+    build_gnt_toolset,
     build_refund_agent,
     build_refund_tool,
     execute_refund_order,
@@ -42,10 +43,34 @@ def test_mcp_url_accepts_absolute_https_endpoint():
     assert _validated_mcp_url(endpoint) == endpoint
 
 
+def test_mcp_url_normalizes_the_scheme():
+    """Lowercase the scheme so the proxy check and MCP client both recognize it."""
+    assert _validated_mcp_url("HTTP://localhost:8000/mcp/") == DEFAULT_GNT_MCP_URL
+
+
 def test_mcp_url_rejects_cleartext_remote_transport():
     """Reject HTTP to a remote host before a bearer key can be attached."""
     with pytest.raises(ValueError, match="loopback"):
         _validated_mcp_url("http://example.com/mcp/")
+
+
+def test_local_key_skips_the_environment_proxy(proxied_stack):
+    """Send the key straight to the local stack even when HTTP_PROXY is set."""
+    url, stack_seen, proxy_seen = proxied_stack
+
+    async def connect() -> None:
+        toolset = build_gnt_toolset(url, "test-key")
+        try:
+            await toolset.get_tools()
+        finally:
+            await toolset.close()
+
+    # The fake stack answers 502, so connecting fails after the key is sent.
+    with pytest.raises(Exception, match="502"):
+        asyncio.run(connect())
+
+    assert proxy_seen == []
+    assert stack_seen[0] == "Bearer test-key"
 
 
 @dataclass

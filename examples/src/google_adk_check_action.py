@@ -8,9 +8,11 @@ import math
 import os
 from collections.abc import Awaitable, Callable
 from decimal import Decimal
+from functools import partial
 from typing import Any, Literal, Protocol
 from urllib.parse import urlsplit
 
+import httpx
 from google.adk.agents import LlmAgent
 from google.adk.runners import InMemoryRunner
 from google.adk.tools.mcp_tool import McpToolset
@@ -229,13 +231,29 @@ def _validated_mcp_url(value: str) -> str:
     """
     parsed = urlsplit(value)
     scheme = parsed.scheme.lower()
-    if scheme == "https" and parsed.hostname:
-        return value
-    if scheme == "http" and parsed.hostname in _LOOPBACK_HOSTS:
-        return value
+    if (scheme == "https" and parsed.hostname) or (
+        scheme == "http" and parsed.hostname in _LOOPBACK_HOSTS
+    ):
+        return parsed.geturl()  # lowercases the scheme, which the MCP clients expect
     raise ValueError(
         "GNT_MCP_URL must be an absolute HTTPS URL, or HTTP on a loopback host "
         "for a local gnt stack"
+    )
+
+
+def build_gnt_toolset(gnt_url: str, gnt_key: str) -> McpToolset:
+    """Connect to gnt's MCP server without exposing the key to a cleartext proxy."""
+    # Plain HTTP is only allowed to localhost. Ignore proxy settings there, or an
+    # HTTP_PROXY without a matching NO_PROXY would be sent the key in cleartext.
+    return McpToolset(
+        connection_params=StreamableHTTPConnectionParams(
+            url=gnt_url,
+            headers={"Authorization": f"Bearer {gnt_key}"},
+            httpx_client_factory=partial(
+                httpx.AsyncClient, trust_env=gnt_url.startswith("https://")
+            ),
+        ),
+        tool_filter=["check_action"],
     )
 
 
@@ -243,13 +261,7 @@ async def main() -> None:
     """Run the guarded refund example against the configured gnt MCP server."""
     gnt_key = _required_environment("GNT_MCP_KEY")
     gnt_url = _validated_mcp_url(os.getenv("GNT_MCP_URL", DEFAULT_GNT_MCP_URL))
-    toolset = McpToolset(
-        connection_params=StreamableHTTPConnectionParams(
-            url=gnt_url,
-            headers={"Authorization": f"Bearer {gnt_key}"},
-        ),
-        tool_filter=["check_action"],
-    )
+    toolset = build_gnt_toolset(gnt_url, gnt_key)
     agent = build_refund_agent(GntMcpChecker(toolset))
     runner = InMemoryRunner(agent=agent, app_name="gnt-google-adk-example")
 

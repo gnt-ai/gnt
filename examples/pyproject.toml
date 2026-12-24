@@ -5,6 +5,7 @@ description = "Python agent-framework examples for guarded gnt actions"
 requires-python = ">=3.11"
 dependencies = [
   "google-adk[mcp]>=2.16,<3",
+  "httpx>=0.28,<1",
   "pydantic-ai-slim[mcp,openai]>=2.36.0,<3",
 ]
 
