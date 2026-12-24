@@ -17,7 +17,7 @@ entry into its `mcpServers` list, preserving the existing metadata, models, and 
 mcpServers:
   - name: gnt-brain
     type: streamable-http
-    url: https://api.gntai.dev/mcp/
+    url: http://localhost:8000/mcp/
     requestOptions:
       headers:
         Authorization: "Bearer ${{ secrets.GNT_MCP_KEY }}"
