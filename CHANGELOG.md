@@ -13,6 +13,14 @@ or `0.5.5` publish.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+### Changed
+
+- The CLI defaults to a local self-hosted stack (`http://localhost:8000` and
+  `http://localhost:3000`) instead of the shut-down gntai.dev. `GNT_API_URL`
+  and `GNT_WEB_URL` still point it anywhere else.
+
 ### Added
 
 - `gnt login --key <key>` logs in to a self-hosted stack without a browser.
@@ -142,7 +150,8 @@ Pre-changelog release — see npm/git history.
 
 Pre-changelog release — see npm/git history.
 
-[Unreleased]: https://github.com/gnt-ai/gnt/compare/cli-v0.6.0...HEAD
+[Unreleased]: https://github.com/gnt-ai/gnt/compare/cli-v0.7.0...HEAD
+[0.7.0]: https://github.com/gnt-ai/gnt/releases/tag/cli-v0.7.0
 [0.6.0]: https://github.com/gnt-ai/gnt/releases/tag/cli-v0.6.0
 [0.5.7]: https://www.npmjs.com/package/@gnt-ai/cli/v/0.5.7
 [0.5.6]: https://www.npmjs.com/package/@gnt-ai/cli/v/0.5.6

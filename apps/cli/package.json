@@ -1,8 +1,8 @@
 {
   "name": "@gnt-ai/cli",
-  "version": "0.6.0",
-  "description": "gnt.ai from your terminal: connect apps, propose rules, query your brain.",
-  "license": "SEE LICENSE IN LICENSE",
+  "version": "0.7.0",
+  "description": "Checks every AI agent action against your company's real rules before it runs. Git-native, PR-reviewed.",
+  "license": "Apache-2.0",
   "homepage": "https://github.com/gnt-ai/gnt",
   "repository": {
     "type": "git",
@@ -13,9 +13,12 @@
   "keywords": [
     "gnt",
     "mcp",
-    "cli",
-    "ai",
-    "knowledge-base"
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents",
+    "guardrails",
+    "policy-as-code",
+    "cli"
   ],
   "type": "module",
   "bin": {
