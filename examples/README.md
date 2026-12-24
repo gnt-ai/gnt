@@ -40,6 +40,16 @@ uv sync --project examples
 export PYDANTIC_AI_MODEL=openai:gpt-4.1-mini
 ```
 
+The Google ADK example shares that `uv` project and needs a Google API key for Gemini.
+`GOOGLE_ADK_MODEL` can select another ADK model identifier. It defaults `GNT_MCP_URL` to a
+local gnt stack (`http://localhost:8000/mcp/`). Cleartext HTTP is accepted only on a loopback
+host, so the bearer key never travels unencrypted to a remote server.
+
+```bash
+export GOOGLE_API_KEY=your_key_here
+export GOOGLE_ADK_MODEL=gemini-flash-latest
+```
+
 ## Run an example
 
 Each script uses refund order `#8021` for `$750`. Its actual verdict depends on the approved rules
@@ -51,6 +61,7 @@ pnpm --filter @gnt-ai/examples example:llamaindex
 pnpm --filter @gnt-ai/examples example:vercel-ai-sdk
 pnpm --filter @gnt-ai/examples example:openai-agents
 pnpm --filter @gnt-ai/examples example:pydantic-ai
+pnpm --filter @gnt-ai/examples example:google-adk
 ```
 
 The Anthropic loop also needs an Anthropic key. It lets Claude choose `refund_order`, calls gnt
@@ -78,5 +89,7 @@ pnpm --filter @gnt-ai/examples lint
 pnpm --filter @gnt-ai/examples typecheck
 pnpm --filter @gnt-ai/examples test
 pnpm --filter @gnt-ai/examples lint:pydantic-ai
+pnpm --filter @gnt-ai/examples lint:google-adk
 pnpm --filter @gnt-ai/examples test:pydantic-ai
+pnpm --filter @gnt-ai/examples test:google-adk
 ```

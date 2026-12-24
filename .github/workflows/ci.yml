@@ -64,6 +64,9 @@ jobs:
       - name: Lint Pydantic AI example
         run: pnpm --filter @gnt-ai/examples lint:pydantic-ai
 
+      - name: Lint Google ADK example
+        run: pnpm --filter @gnt-ai/examples lint:google-adk
+
       - name: Test Pydantic AI example
         run: pnpm --filter @gnt-ai/examples test:pydantic-ai
 
