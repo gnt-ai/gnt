@@ -57,7 +57,7 @@
     "@types/js-yaml": "^4",
     "@types/node": "^26",
     "eslint": "^10",
-    "typescript": "^5",
+    "typescript": "^7",
     "typescript-eslint": "^8"
   }
 }
