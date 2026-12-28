@@ -15,7 +15,7 @@
     "serve": "bun run src/http/server.ts"
   },
   "dependencies": {
-    "js-yaml": "^5.6.0",
+    "js-yaml": "^5.6.1",
     "postgres": "^4.3.0",
     "zod": "^4.6.7"
   },

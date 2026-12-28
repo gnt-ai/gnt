@@ -21,12 +21,12 @@
     "example:google-adk": "uv run python src/google_adk_check_action.py"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.24.0",
-    "@langchain/core": "^1.5.6",
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@langchain/core": "^1.5.7",
     "@llamaindex/core": "^0.6.22",
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "@openai/agents": "^0.24.0",
-    "ai": "^7.1.15",
+    "@openai/agents": "^0.25.0",
+    "ai": "^7.1.20",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -35,6 +35,6 @@
     "eslint": "^10",
     "tsx": "^4.23.16",
     "typescript": "^6.0.0",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.77.0"
   }
 }
