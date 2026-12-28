@@ -19,7 +19,7 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "typescript": "^6",
+    "typescript": "^7",
     "eslint": "^10",
     "@eslint/js": "^9",
     "typescript-eslint": "^8"
